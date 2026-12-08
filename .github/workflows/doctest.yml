@@ -1,0 +1,28 @@
+name: Doctest
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  doctest-correcte:
+    name: Doctest ex2.py (correcte)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar Doctest
+        run: python -m doctest -v ex2.py
+
+  doctest-errors:
+    name: Doctest ex2_errors.py (errors provocats)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar Doctest
+        run: python -m doctest ex2_errors.py
